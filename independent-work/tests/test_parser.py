@@ -43,6 +43,18 @@ class ParseLineTest(unittest.TestCase):
         with self.assertRaises(ParseError):
             parse_line('ls "abc')
 
+    def test_comment(self):
+        """Текст после # в начале слова отбрасывается."""
+        self.assertEqual(parse_line("ls a  # комментарий"), ["ls", "a"])
+
+    def test_comment_line(self):
+        """Строка-комментарий даёт пустой список."""
+        self.assertEqual(parse_line("# только комментарий"), [])
+
+    def test_hash_inside_word_or_quotes(self):
+        """# внутри слова или в кавычках не начинает комментарий."""
+        self.assertEqual(parse_line('ls a#b "#c"'), ["ls", "a#b", "#c"])
+
 
 if __name__ == "__main__":
     unittest.main()

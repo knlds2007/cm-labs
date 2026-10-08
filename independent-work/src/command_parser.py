@@ -1,6 +1,7 @@
 """Разбор строки команды эмулятора на слова."""
 
 QUOTES = "'\""
+COMMENT = "#"
 
 
 class ParseError(Exception):
@@ -26,6 +27,8 @@ def parse_line(line):
     Слова разделяются пробелами. Текст в одинарных или двойных
     кавычках входит в слово целиком, вместе с пробелами, а сами
     кавычки отбрасываются: 'ls "my dir"' -> ['ls', 'my dir'].
+    Символ # в начале слова начинает комментарий до конца строки,
+    как в Python: 'ls a  # текст' -> ['ls', 'a'].
     """
     words = []
     current = None
@@ -37,6 +40,8 @@ def parse_line(line):
                 words.append(current)
                 current = None
             pos += 1
+        elif char == COMMENT and current is None:
+            break
         elif char in QUOTES:
             text, pos = read_quoted(line, pos)
             current = (current or "") + text

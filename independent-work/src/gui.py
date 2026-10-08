@@ -47,6 +47,17 @@ class EmulatorWindow:
         if not self.shell.running:
             self.root.destroy()
 
+    def run_script(self, lines):
+        """Выполнить команды стартового скрипта, имитируя ввод.
+
+        Каждая команда показывается так же, как введённая вручную.
+        Выполнение останавливается, если скрипт вызвал exit.
+        """
+        for line in lines:
+            if not self.shell.running:
+                break
+            self.run_command(line)
+
     def on_enter(self, _event):
         """Обработать нажатие Enter в строке ввода."""
         line = self.entry.get()
@@ -54,5 +65,6 @@ class EmulatorWindow:
         self.run_command(line)
 
     def run(self):
-        """Запустить цикл обработки событий окна."""
-        self.root.mainloop()
+        """Запустить цикл обработки событий, если окно ещё открыто."""
+        if self.shell.running:
+            self.root.mainloop()
