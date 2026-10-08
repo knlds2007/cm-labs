@@ -1,8 +1,8 @@
 #!/bin/bash
-# Тесты для src/pract1.sh. Запуск: ./run.sh test
+# Тесты для pract1.sh. Запуск: ./test_pract1.sh
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SCRIPT="$ROOT/src/pract1.sh"
+DIR=$(cd "$(dirname "$0")" && pwd)
+SCRIPT="$DIR/pract1.sh"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
