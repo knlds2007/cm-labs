@@ -1,0 +1,22 @@
+% Данные задачи 5 для общей модели deps.mzn
+PACKAGE = {root, menu, dropdown, icons};
+root_package = root;
+max_versions = 6;
+n_versions = [1, 6, 5, 2];
+version_names = [|
+    "1.0.0", "", "", "", "", "" |
+    "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0" |
+    "1.8.0", "2.0.0", "2.1.0", "2.2.0", "2.3.0", "" |
+    "1.0.0", "2.0.0", "", "", "", "" |];
+
+% Зависимость: пакет версии dep_ver требует dep_on версий dep_lo..dep_hi
+n_deps = 12;
+dep_pkg = [root, root,
+    menu, menu, menu, menu, menu, menu,
+    dropdown, dropdown, dropdown, dropdown];
+dep_ver = [1, 1, 1, 2, 3, 4, 5, 6, 2, 3, 4, 5];
+dep_on = [menu, icons,
+    dropdown, dropdown, dropdown, dropdown, dropdown, dropdown,
+    icons, icons, icons, icons];
+dep_lo = [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2];
+dep_hi = [6, 1, 1, 5, 5, 5, 5, 5, 2, 2, 2, 2];

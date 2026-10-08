@@ -1,0 +1,20 @@
+% Данные задачи 6 для общей модели deps.mzn
+PACKAGE = {root, foo, left, right, shared, target};
+root_package = root;
+max_versions = 2;
+n_versions = [1, 2, 1, 1, 2, 2];
+version_names = [|
+    "1.0.0", "" |
+    "1.0.0", "1.1.0" |
+    "1.0.0", "" |
+    "1.0.0", "" |
+    "1.0.0", "2.0.0" |
+    "1.0.0", "2.0.0" |];
+
+% Зависимость: пакет версии dep_ver требует dep_on версий dep_lo..dep_hi
+n_deps = 7;
+dep_pkg = [root, root, foo, foo, left, right, shared];
+dep_ver = [1, 1, 2, 2, 1, 1, 1];
+dep_on = [foo, target, left, right, shared, shared, target];
+dep_lo = [1, 2, 1, 1, 1, 1, 1];
+dep_hi = [2, 2, 1, 1, 2, 1, 1];
