@@ -6,13 +6,15 @@ from command_parser import ParseError, parse_line
 class Shell:
     """Командная оболочка: принимает строку и возвращает вывод."""
 
-    def __init__(self):
-        """Создать оболочку и таблицу поддерживаемых команд."""
+    def __init__(self, vfs):
+        """Создать оболочку для VFS и таблицу поддерживаемых команд."""
+        self.vfs = vfs
         self.running = True
         self.commands = {
             "ls": self.cmd_stub,
             "cd": self.cmd_stub,
             "exit": self.cmd_exit,
+            "vfs-info": self.cmd_vfs_info,
         }
 
     def execute(self, line):
@@ -39,3 +41,9 @@ class Shell:
             return f"{name}: команда не принимает аргументы"
         self.running = False
         return ""
+
+    def cmd_vfs_info(self, name, args):
+        """Вывести имя VFS и хеш SHA-256 её данных."""
+        if args:
+            return f"{name}: команда не принимает аргументы"
+        return f"VFS: {self.vfs.name}\nSHA-256: {self.vfs.sha256()}"

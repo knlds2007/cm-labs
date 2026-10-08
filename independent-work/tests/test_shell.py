@@ -3,6 +3,7 @@
 import unittest
 
 from shell import Shell
+from vfs import VFS, VFSDir, VFSFile, default_vfs
 
 
 class ShellTest(unittest.TestCase):
@@ -10,7 +11,7 @@ class ShellTest(unittest.TestCase):
 
     def setUp(self):
         """Создать новую оболочку перед каждым тестом."""
-        self.shell = Shell()
+        self.shell = Shell(default_vfs())
 
     def test_ls_stub(self):
         """Команда ls выводит своё имя и аргументы."""
@@ -47,6 +48,20 @@ class ShellTest(unittest.TestCase):
         self.assertEqual(self.shell.execute("exit 1"),
                          "exit: команда не принимает аргументы")
         self.assertTrue(self.shell.running)
+
+    def test_vfs_info(self):
+        """Команда vfs-info выводит имя VFS и её SHA-256."""
+        root = VFSDir("")
+        root.children["a.txt"] = VFSFile("a.txt", b"hello")
+        shell = Shell(VFS("demo", root))
+        lines = shell.execute("vfs-info").splitlines()
+        self.assertEqual(lines[0], "VFS: demo")
+        self.assertEqual(lines[1], "SHA-256: " + shell.vfs.sha256())
+
+    def test_vfs_info_with_args(self):
+        """Команда vfs-info с аргументами — ошибка."""
+        self.assertEqual(self.shell.execute("vfs-info x"),
+                         "vfs-info: команда не принимает аргументы")
 
 
 if __name__ == "__main__":

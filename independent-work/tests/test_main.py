@@ -2,7 +2,7 @@
 
 import unittest
 
-from main import format_params, parse_args, vfs_name
+from main import format_params, load_commands, open_vfs, parse_args
 
 
 class ParamsTest(unittest.TestCase):
@@ -20,10 +20,23 @@ class ParamsTest(unittest.TestCase):
         self.assertEqual(args.vfs, "data/my_vfs")
         self.assertEqual(args.script, "s.txt")
 
-    def test_vfs_name(self):
-        """Имя VFS — последний каталог пути или default."""
-        self.assertEqual(vfs_name("data/my_vfs/"), "my_vfs")
-        self.assertEqual(vfs_name(None), "default")
+    def test_open_vfs_default(self):
+        """Без пути создаётся VFS по умолчанию без ошибок."""
+        errors = []
+        self.assertEqual(open_vfs(None, errors).name, "default")
+        self.assertEqual(errors, [])
+
+    def test_open_vfs_error(self):
+        """При ошибке загрузки — сообщение и VFS по умолчанию."""
+        errors = []
+        self.assertEqual(open_vfs("/nonexistent", errors).name, "default")
+        self.assertEqual(errors, ["ошибка: VFS не найдена: /nonexistent"])
+
+    def test_load_commands_error(self):
+        """Ошибка чтения скрипта попадает в список ошибок."""
+        errors = []
+        self.assertEqual(load_commands("/nonexistent.txt", errors), [])
+        self.assertEqual(len(errors), 1)
 
     def test_format_params(self):
         """Отладочный вывод содержит все параметры."""
