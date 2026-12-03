@@ -1,0 +1,6 @@
+package: thiserror-impl
+repository: https://index.crates.io
+test_mode: false
+version: '2.0.17'
+output: ../out/thiserror-impl.png
+ascii_tree: false
