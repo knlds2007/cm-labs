@@ -1,0 +1,6 @@
+package: D
+repository: chain.json
+test_mode: true
+version: '1.0.0'
+output: ../../out/chain.png
+ascii_tree: false
