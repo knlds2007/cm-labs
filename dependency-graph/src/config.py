@@ -80,11 +80,16 @@ def bool_value(values, key):
 
 def repository_value(value, directory, test_mode):
     """Проверить URL индекса Cargo или путь к тестовому JSON."""
-    if test_mode:
-        path = (directory / value).resolve()
-        if not path.is_file():
-            raise ConfigError(f"repository: тестовый файл не найден: {path}")
-        return str(path)
+    if not test_mode:
+        return index_url(value, directory)
+    path = (directory / value).resolve()
+    if not path.is_file():
+        raise ConfigError(f"repository: тестовый файл не найден: {path}")
+    return str(path)
+
+
+def index_url(value, directory):
+    """Проверить URL разреженного индекса Cargo."""
     url = urlsplit(value.removeprefix("sparse+"))
     if url.scheme == "file" and not url.netloc and url.path:
         path = (directory / unquote(url.path)).resolve()
@@ -92,7 +97,7 @@ def repository_value(value, directory, test_mode):
             raise ConfigError(f"repository: каталог индекса не найден: {path}")
         return path.as_uri()
     if url.scheme in {"http", "https"} and url.hostname:
-        if not (url.username or url.password or url.query or url.fragment):
+        if not any((url.username, url.password, url.query, url.fragment)):
             _ = url.port
             return url.geturl().rstrip("/")
     raise ConfigError("repository: ожидается URL HTTP(S) или file: индекса")

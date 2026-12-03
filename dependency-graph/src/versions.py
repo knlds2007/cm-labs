@@ -29,18 +29,21 @@ def parse_comparator(raw):
         raise ValueError(f"Неверное ограничение Cargo: {raw!r}")
     operator, value = match.groups()
     if valid_version(value):
-        core, stable, pre = precedence(value)
-        return operator or "^", core, stable, pre
+        return operator or "^", *precedence(value)
+    return parse_partial_comparator(value, operator, raw)
+
+
+def parse_partial_comparator(value, operator, raw):
+    """Разобрать сокращённую версию или ограничение с маской."""
     parts = value.lower().split(".")
-    wildcard = parts[-1] in {"*", "x"}
-    if wildcard:
+    if parts[-1] in {"*", "x"}:
         if operator not in {None, "="}:
             raise ValueError(f"Неверное ограничение Cargo: {raw!r}")
         parts.pop()
+        operator = "="
     if len(parts) >= FULL_VERSION or not all(PART.fullmatch(x) for x in parts):
         raise ValueError(f"Неверное ограничение Cargo: {raw!r}")
-    operator = "=" if wildcard else operator or "^"
-    return operator, tuple(map(int, parts)), True, ()
+    return operator or "^", tuple(map(int, parts)), True, ()
 
 
 def next_excluded(core, operator):
