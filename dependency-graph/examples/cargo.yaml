@@ -1,0 +1,6 @@
+package: itertools
+repository: https://index.crates.io
+test_mode: false
+version: '0.13.0'
+output: ../out/itertools.png
+ascii_tree: true
