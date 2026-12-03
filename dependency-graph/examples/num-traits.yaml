@@ -1,0 +1,6 @@
+package: num-traits
+repository: https://index.crates.io
+test_mode: false
+version: '0.2.19'
+output: ../out/num-traits.png
+ascii_tree: true
