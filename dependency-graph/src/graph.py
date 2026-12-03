@@ -8,7 +8,7 @@ from config import TEST_NAME, config_parser, load_config
 
 
 def dfs(roots, neighbors):
-    """Обойти граф в глубину, посещая каждый узел не более одного раза."""
+    """Обойти граф в глубину, посещая каждый узел один раз."""
     seen = set()
     stack = list(reversed(tuple(roots)))
     while stack:
@@ -33,7 +33,9 @@ def read_test_graph(path):
         if not isinstance(children, list) or not all(
             isinstance(child, str) and child in nodes for child in children
         ):
-            raise ValueError(f"{package}: ожидается список объявленных пакетов")
+            raise ValueError(
+                f"{package}: ожидается список объявленных пакетов"
+            )
     return {
         Package(name): tuple(map(Package, dict.fromkeys(deps)))
         for name, deps in data.items()
@@ -41,7 +43,7 @@ def read_test_graph(path):
 
 
 def required_dependencies(index, package):
-    """Разрешить обязательные normal/build зависимости заданного выпуска."""
+    """Разрешить обязательные зависимости normal и build."""
     release = index.exact(package.name, package.version)
     for dep in release.dependencies:
         if dep.kind in {"normal", "build"} and not dep.optional:

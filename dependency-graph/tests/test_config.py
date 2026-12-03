@@ -47,7 +47,9 @@ class ConfigTests(TestCase):
             self.load(package="A", repository="graph.json", test_mode=True)
         graph = self.path.with_name("graph.json")
         graph.write_text('{"A": []}')
-        config = self.load(package="A", repository="graph.json", test_mode=True)
+        config = self.load(
+            package="A", repository="graph.json", test_mode=True
+        )
         self.assertEqual(config.repository, str(graph))
 
     def test_file_index_uses_yaml_directory(self):

@@ -21,7 +21,7 @@ def d2_source(graph):
 
 
 def dot_source(graph):
-    """Представить те же узлы и рёбра для PNG-экспорта через Graphviz."""
+    """Представить узлы и рёбра в формате Graphviz для PNG."""
     ids = {node: f"n{i}" for i, node in enumerate(graph)}
     lines = ["digraph dependencies {", "  rankdir=LR;",
              '  node [shape=box, style=rounded, fontname="Helvetica"];']
@@ -33,7 +33,7 @@ def dot_source(graph):
 
 
 def tree_lines(root, graph):
-    """Напечатать общий узел повторно, разворачивая его ветви один раз."""
+    """Печатать общие узлы повторно и раскрывать их ветви один раз."""
     pending = [(root, "", "", frozenset())]
     seen = set()
     while pending:
@@ -57,7 +57,7 @@ def tree_lines(root, graph):
 
 
 def render_png(d2_path, output, graph):
-    """Сохранить PNG через D2 или, при его отсутствии, через Graphviz."""
+    """Сохранить PNG через D2, при его отсутствии через Graphviz."""
     d2 = shutil.which("d2")
     dot = shutil.which("dot")
     if not (d2 or dot):

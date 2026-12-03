@@ -110,14 +110,16 @@ def output_value(value, directory):
 
 
 def load_config(path):
-    """Прочитать конфигурацию и разрешить пути относительно YAML-файла."""
+    """Загрузить настройки и разрешить пути относительно YAML-файла."""
     path = Path(path).resolve()
     values = read_values(path)
     test_mode = bool_value(values, "test_mode")
     package = text_value(values, "package")
     pattern = TEST_NAME if test_mode else NAME
     if not pattern.fullmatch(package):
-        raise ConfigError(f"package: ожидается имя в формате {pattern.pattern}")
+        raise ConfigError(
+            f"package: ожидается имя в формате {pattern.pattern}"
+        )
     version = text_value(values, "version")
     if not valid_version(version):
         raise ConfigError("version: ожидается точная версия SemVer (1.0.0)")

@@ -12,7 +12,7 @@ EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "test"
 
 
 class GraphTests(TestCase):
-    """Каждый узел посещается один раз, даже при повторных и обратных рёбрах."""
+    """Обход посещает узел один раз при общих зависимостях и циклах."""
 
     def test_depth_first_order_and_cycle(self):
         _, graph = dependency_graph(load_config(EXAMPLES / "cycle.yaml"))

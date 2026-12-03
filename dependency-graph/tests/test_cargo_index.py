@@ -25,7 +25,12 @@ class IndexTests(TestCase):
             path = source / crate_path("crate")
             path.parent.mkdir(parents=True)
             records = [
-                {"name": "crate", "vers": version, "deps": [], "yanked": yanked}
+                {
+                    "name": "crate",
+                    "vers": version,
+                    "deps": [],
+                    "yanked": yanked,
+                }
                 for version, yanked in (
                     ("1.0.0", False), ("1.2.0", False), ("1.3.0", True),
                     ("1.4.0-alpha", False), ("2.0.0", False),

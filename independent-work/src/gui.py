@@ -13,7 +13,7 @@ class EmulatorWindow:
     """Окно эмулятора: область вывода и строка ввода команд."""
 
     def __init__(self, shell, vfs_name):
-        """Создать окно для оболочки shell; vfs_name идёт в заголовок."""
+        """Создать окно оболочки с именем VFS в заголовке."""
         self.shell = shell
         self.root = tk.Tk()
         self.root.title(f"Эмулятор оболочки — VFS: {vfs_name}")

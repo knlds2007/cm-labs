@@ -24,7 +24,7 @@ class Package:
 
 @dataclass(frozen=True)
 class Dependency:
-    """Одна запись deps, включая имя исходного пакета при переименовании."""
+    """Запись deps с исходным именем пакета и псевдонимом."""
 
     name: str
     requirement: str
@@ -113,9 +113,8 @@ class CargoIndex:
                 f"Для {dependency.name} нужен отдельный реестр: "
                 f"{dependency.registry}"
             )
-        comparators = tuple(
-            parse_comparator(part) for part in dependency.requirement.split(",")
-        )
+        parts = dependency.requirement.split(",")
+        comparators = tuple(parse_comparator(part) for part in parts)
         candidates = (
             release for release in self.releases(dependency.name)
             if not release.yanked and requirement_matches(

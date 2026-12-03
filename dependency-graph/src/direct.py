@@ -5,7 +5,7 @@ from config import config_parser, load_config
 
 
 def format_dependency(dependency):
-    """Показать пакет, ограничение, тип, псевдоним и целевую платформу."""
+    """Показать пакет, ограничение, тип, псевдоним и платформу."""
     flags = [dependency.kind]
     if dependency.optional:
         flags.append("optional")

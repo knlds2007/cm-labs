@@ -32,12 +32,14 @@ def cargo_scope(config, roots):
         if not NAME.fullmatch(name) or not valid_version(version):
             raise ValueError(f"--within: {spec!r} не имеет вида ПАКЕТ@ВЕРСИЯ")
         packages.append(index.exact(name, version).package)
-    graph = dict(dfs(packages, lambda node: required_dependencies(index, node)))
+    graph = dict(
+        dfs(packages, lambda node: required_dependencies(index, node))
+    )
     return graph, target
 
 
 def main():
-    """Вывести обратные зависимости из тестового репозитория или подграфа."""
+    """Вывести обратные зависимости в заданной области поиска."""
     parser = config_parser("Обратные зависимости")
     parser.add_argument("--within", action="append", metavar="ПАКЕТ@ВЕРСИЯ",
                         help="корень анализируемого подграфа Cargo")

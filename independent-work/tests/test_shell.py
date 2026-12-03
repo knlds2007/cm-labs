@@ -44,7 +44,7 @@ class ShellTest(unittest.TestCase):
         self.assertFalse(self.shell.running)
 
     def test_exit_with_args(self):
-        """Команда exit с аргументами — ошибка, оболочка продолжает работу."""
+        """Проверить, что exit с аргументами не закрывает оболочку."""
         self.assertEqual(self.shell.execute("exit 1"),
                          "exit: команда не принимает аргументы")
         self.assertTrue(self.shell.running)

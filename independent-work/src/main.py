@@ -40,7 +40,7 @@ def open_vfs(path, errors):
 
 
 def load_commands(path, errors):
-    """Прочитать команды стартового скрипта, ошибки добавить в errors."""
+    """Загрузить команды скрипта и записать ошибки в errors."""
     if not path:
         return []
     try:
@@ -60,7 +60,7 @@ def format_params(args):
 
 
 def main(argv=None):
-    """Разобрать параметры, загрузить VFS, открыть окно, выполнить скрипт."""
+    """Открыть окно с настроенной VFS и выполнить стартовый скрипт."""
     args = parse_args(argv)
     errors = []
     vfs = open_vfs(args.vfs, errors)
