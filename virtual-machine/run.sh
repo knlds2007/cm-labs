@@ -7,6 +7,10 @@ case "${1:-}" in
         shift
         exec "${PYTHON:-python3}" "$base/src/assembler.py" "$@"
         ;;
+    interpret)
+        shift
+        exec "${PYTHON:-python3}" "$base/src/interpreter.py" "$@"
+        ;;
     test)
         shift
         export PYTHONPATH="$base/src${PYTHONPATH:+:$PYTHONPATH}"
@@ -14,6 +18,7 @@ case "${1:-}" in
         ;;
     *)
         echo "Использование: $0 assemble ИСХОДНИК РЕЗУЛЬТАТ [--test]" >&2
+        echo "               $0 interpret ПРОГРАММА ДАМП НАЧАЛО КОНЕЦ" >&2
         echo "               $0 test [-v]" >&2
         exit 2
         ;;

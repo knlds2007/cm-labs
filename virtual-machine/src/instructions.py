@@ -49,3 +49,4 @@ BSWAP = InstructionSpec("bswap", 8, 5, (OFFSET, REGISTER, REGISTER, OFFSET))
 SPECS_BY_MNEMONIC = {
     spec.mnemonic: spec for spec in (LOAD, READ, WRITE, BSWAP)
 }
+SPECS_BY_OPCODE = {spec.opcode: spec for spec in SPECS_BY_MNEMONIC.values()}
