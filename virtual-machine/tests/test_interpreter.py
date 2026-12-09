@@ -42,6 +42,15 @@ class InterpreterTest(unittest.TestCase):
         ])
         self.assertEqual(machine.read_memory(128), 2)
 
+    def test_bswap(self):
+        """Reverse bytes using both offsets and reverse the result again."""
+        with (EXAMPLES / "bswap.asm").open(encoding="utf-8") as source:
+            machine = run_source(source)
+        self.assertEqual(machine.read_memory(259), 0x01020304)
+        self.assertEqual(
+            machine.dump(517, 518), {517: 0x04030201, 518: 0x01020304}
+        )
+
     def test_invalid_binary(self):
         """Identify malformed opcodes, short commands, and padding."""
         for data, message in (

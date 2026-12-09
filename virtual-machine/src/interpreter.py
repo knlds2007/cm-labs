@@ -4,10 +4,11 @@ import argparse
 import json
 from pathlib import Path
 
-from instructions import LOAD, READ, REGISTER, WRITE, Instruction
+from instructions import BSWAP, LOAD, READ, REGISTER, WRITE, Instruction
 from machine_code import decode, spec_from_byte
 
 REGISTER_COUNT = 1 << REGISTER.value
+WORD_BYTES = 4
 
 
 class VirtualMachine:
@@ -57,7 +58,7 @@ class VirtualMachine:
         return decode(data, spec)
 
     def _execute(self, instruction: Instruction) -> None:
-        """Execute a load, a memory read, or a memory write."""
+        """Apply the instruction's register or memory effect."""
         spec = instruction.spec
         if spec is LOAD:
             constant, target = instruction.operands
@@ -69,8 +70,15 @@ class VirtualMachine:
         elif spec is WRITE:
             target, source = instruction.operands
             self._memory[self._registers[target]] = self._registers[source]
+        elif spec is BSWAP:
+            target_offset, target, source, source_offset = instruction.operands
+            source_address = self._registers[source] + source_offset
+            target_address = self._registers[target] + target_offset
+            value = self.read_memory(source_address)
+            data = value.to_bytes(WORD_BYTES, "little")
+            self._memory[target_address] = int.from_bytes(data, "big")
         else:
-            raise ValueError(f"команда {spec.mnemonic} пока не поддерживается")
+            raise ValueError(f"команда {spec.mnemonic} не поддерживается")
 
 
 def parse_address(text: str) -> int:
