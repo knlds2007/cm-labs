@@ -11,6 +11,7 @@
 |-------|----------|
 | [independent-work](independent-work/) | Практическая работа: эмулятор командной оболочки, вариант №2 |
 | [dependency-graph](dependency-graph/) | Практическая работа №2: граф зависимостей Cargo, вариант №2 |
+| [virtual-machine](virtual-machine/) | Практическая работа №3. Учебная виртуальная машина, вариант №2 |
 | [archive](archive/) | Практические занятия курса [kisscm](https://github.com/true-grue/kisscm) |
 
 ### Архив практических занятий
