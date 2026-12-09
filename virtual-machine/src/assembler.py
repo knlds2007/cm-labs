@@ -5,6 +5,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from instructions import REGISTER, SPECS_BY_MNEMONIC, Instruction, OperandKind
+from machine_code import encode
 
 
 def parse_operand(text: str, kind: OperandKind) -> int:
@@ -61,26 +62,26 @@ def parse_source(lines: Iterable[str]) -> list[Instruction]:
 
 
 def main() -> None:
-    """Translate the input file and optionally display instruction fields."""
+    """Assemble a source file and optionally display machine code."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ, вариант 2")
     parser.add_argument("source", type=Path, help="исходный файл")
     parser.add_argument("output", type=Path, help="путь к двоичному файлу")
-    parser.add_argument("--test", action="store_true", help="показать поля")
+    parser.add_argument("--test", action="store_true", help="показать байты")
     args = parser.parse_args()
 
     try:
         with args.source.open(encoding="utf-8") as source:
             program = parse_source(source)
+        instructions = [encode(instruction) for instruction in program]
+        binary = b"".join(instructions)
+        args.output.write_bytes(binary)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
     if args.test:
-        for instruction in program:
-            fields = ", ".join(
-                f"{name}={value}"
-                for name, value in zip("ABCDE", instruction.fields)
-            )
-            print(fields)
+        for data in instructions:
+            print(", ".join(f"0x{byte:02X}" for byte in data))
+    print(f"Размер двоичного файла: {len(binary)} байт")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from assembler import parse_source
+from machine_code import encode
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -27,6 +28,22 @@ class AssemblerTest(unittest.TestCase):
         program = parse_source(["# comment", "", "LOAD 0x1e7, R5 # comment"])
         self.assertEqual(
             [instruction.fields for instruction in program], [(9, 487, 5)]
+        )
+
+    def test_specification_bytes(self):
+        """Match every encoded byte and each instruction's length."""
+        with (EXAMPLES / "specification.asm").open(
+            encoding="utf-8"
+        ) as source:
+            program = parse_source(source)
+        self.assertEqual(
+            [encode(instruction) for instruction in program],
+            [
+                bytes.fromhex("E9 3C 00 80 02"),
+                bytes.fromhex("F8 F0 09"),
+                bytes.fromhex("CC 62"),
+                bytes.fromhex("A8 85 AF C7 01"),
+            ],
         )
 
     def test_invalid_source(self):
