@@ -35,7 +35,7 @@ def _located_error(
     return ConfigurationError(f"строка {line}, столбец {column}: {reason}")
 
 
-class _Evaluator:
+class Evaluator:
     """Evaluate syntax nodes using previously declared constants."""
 
     def __init__(self, source: str) -> None:
@@ -115,7 +115,7 @@ class _Evaluator:
 def translate(source: str) -> str:
     """Translate a complete configuration into a YAML document."""
     try:
-        value = _Evaluator(source).document(parse(source))
+        value = Evaluator(source).document(parse(source))
         return yaml.safe_dump(value, allow_unicode=True, sort_keys=False)
     except pp.ParseBaseException as error:
         reason = f"синтаксическая ошибка: {error.msg}"
