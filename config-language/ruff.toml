@@ -1,0 +1,19 @@
+line-length = 79
+target-version = "py310"
+src = ["src"]
+
+[lint]
+select = [
+    "E", "F", "W", "N", "I", "C90",
+    "D101", "D102", "D103", "D104", "D105", "D107", "D400",
+    "PLR0913", "PLR2004",
+]
+
+[lint.pycodestyle]
+max-doc-length = 72
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 7
